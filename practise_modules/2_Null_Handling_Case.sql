@@ -1,0 +1,109 @@
+USE EMP;
+SHOW TABLES;
+
+-- Replace NULL manager_id with 0 in the output
+SELECT * FROM EMPLOYEES;
+SELECT NAME , MANAGER_ID ,COALESCE(MANAGER_ID,0) AS NEW_MANAGER_ID FROM EMPLOYEES;
+
+--  Show 'No Dept' for employees whose dept_id is NULL.
+SELECT NAME ,DEPT_ID ,COALESCE(DEPT_ID,'NOT DEPT') AS NEW_DEPT_ID FROM EMPLOYEES;
+SELECT NAME ,DEPT_ID ,COALESCE(CAST(DEPT_ID AS CHAR),'NOT DEPT') AS NEW_DEPT_ID FROM EMPLOYEES;
+
+-- Label salary as High (>=120000), Medium (80000-119999) or Low (below 80000).
+SELECT NAME ,SALARY ,
+CASE
+	WHEN SALARY >= 120000 THEN 'HIGH'
+    WHEN SALARY >= 80000 THEN 'MEDIUM'
+    ELSE 'LOW'
+END AS LABEL_SALARY
+FROM EMPLOYEES
+ORDER BY LABEL_SALARY;
+
+-- Show each employee's experience band: <3 years, 3-6 years, 6+ years based on hire_date.
+SELECT NAME ,HIRE_DATE ,2026 - YEAR(HIRE_DATE) AS GAP,
+CASE 
+	WHEN 2026 - YEAR(HIRE_DATE) <= 3 THEN '<3 YEARS'
+    WHEN 2026 - YEAR(HIRE_DATE) <= 6 THEN '3-6 YEARS'
+    ELSE '6+ YEARS'
+END AS EXP_BAND
+FROM EMPLOYEES
+ORDER BY GAP;
+
+SELECT
+    NAME,
+    HIRE_DATE,
+    TIMESTAMPDIFF(YEAR, HIRE_DATE, CURDATE()) AS EXPERIENCE,
+    CASE
+        WHEN TIMESTAMPDIFF(YEAR, HIRE_DATE, CURDATE()) < 3
+            THEN '<3 YEARS'
+        WHEN TIMESTAMPDIFF(YEAR, HIRE_DATE, CURDATE()) < 6
+            THEN '3-6 YEARS'
+        ELSE '6+ YEARS'
+    END AS EXP_BAND
+FROM EMPLOYEES;
+
+--  Compute a 10 percent bonus for Pune employees and 5 percent for others using CASE.
+SELECT NAME , CITY ,SALARY,SALARY*0.05 AS FIVE_BONUS ,
+CASE
+	WHEN CITY = 'PUNE' THEN SALARY* 0.10 + SALARY
+	ELSE SALARY * 0.05 + SALARY
+END AS BONUS
+FROM EMPLOYEES
+ORDER BY CITY;
+
+-- Explain the output of: SELECT COUNT(manager_id), COUNT(*) FROM employees.
+SELECT COUNT(manager_id), COUNT(*) FROM employees;  -- BEZ NULL DOES NOT COUNT IN MANAGER _ID COLUMNS
+
+-- Why does WHERE manager_id = NULL return nothing? Write the correct query.
+SELECT * FROM EMPLOYEES
+WHERE  manager_id = NULL; 
+
+SELECT * FROM EMPLOYEES
+WHERE  manager_id IS NULL;
+
+-- Use NULLIF to avoid divide-by-zero when computing quantity / (quantity - 1) per order item.
+USE ECOM;
+SHOW TABLES;
+SELECT * FROM ORDER_ITEMS;
+
+SELECT QUANTITY,
+QUANTITY - 1 ,
+quantity / NULLIF(quantity - 1,0) AS NULLIF_PROBLEM
+FROM ORDER_ITEMS ;
+
+--  Show order status as 1 for Delivered and 0 otherwise.
+SELECT * FROM ORDERS;
+SELECT STATUS,
+CASE
+	WHEN STATUS ='DELIVERED' THEN 1
+    ELSE 0
+END AS ORDER_STATUS
+FROM ORDERS
+ORDER BY STATUS;
+
+-- Categorise products as Cheap (<100), Mid (100-10000), Premium (>10000).
+SELECT NAME ,PRICE , 
+CASE
+	WHEN PRICE < 100 THEN 'CHEAP' 
+    WHEN PRICE <= 10000 THEN 'MID'
+    ELSE 'PREMIUM'
+END AS CATEGORISE 
+FROM PRODUCTS;
+
+-- Does NOT IN behave correctly if the subquery returns a NULL? Demonstrate with employees.manager_id.
+USE EMP;
+SELECT * FROM EMPLOYEES
+WHERE MANAGER_ID IS NOT NULL;
+
+--  Sort employees by manager_id with NULLs shown last.
+
+SELECT * FROM EMPLOYEES;
+SELECT MANAGER_ID FROM EMPLOYEES
+ORDER BY MANAGER_ID DESC;
+
+SELECT *
+FROM EMPLOYEES
+ORDER BY
+    MANAGER_ID IS NULL ASC,
+    MANAGER_ID ASC;
+
