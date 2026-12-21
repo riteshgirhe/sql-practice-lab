@@ -10,9 +10,7 @@ A collection of hands-on **MySQL** projects and practice sets that cover SQL fro
 | 2 | [`02-sql-joins`](./02-sql-joins) | `INNER`, `LEFT` and `RIGHT` joins, self-joins | 10 | ✅ Done |
 | 3 | [`03-subqueries-ctes`](./03-subqueries-ctes) | Subqueries, `EXISTS`, Common Table Expressions (CTEs) | 10 | ✅ Done |
 | 4 | [`04-window-functions`](./04-window-functions) | `OVER()`, `PARTITION BY`, ranking, `LAG` and `LEAD` | 10 | ✅ Done |
-| 5 | [`practise_modules`](./practise_modules) | Topic-wise practice: select and filtering, joins, set operations, functions | 72 | 🚧 In progress |
-| 6 | Stored Procedures | — | — | 📅 Planned |
-| 7 | Query Optimization | — | — | 📅 Planned |
+| 5 | [`practise_modules`](./practise_modules) | Topic-wise practice: select and filtering, joins, set operations, functions | 72 | ✅ Done |
 
 ## Repository Structure
 
