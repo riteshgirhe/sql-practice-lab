@@ -103,9 +103,9 @@ JOIN employees e2
 ## How to Run
 
 1. Install MySQL Server and MySQL Workbench.
-2. Open `02-sql-joins-employee_department.sql` in MySQL Workbench.
-3. Execute the SQL statements in order. The script creates the database, tables, sample records, and practice queries.
-4. Run the queries individually and inspect their outputs to understand the different join types.
+2. Open `employee_department.sql` in MySQL Workbench.
+4. Execute the SQL statements in order. The script creates the database, tables, sample records, and practice queries.
+5. Run the queries individually and inspect their outputs to understand the different join types.
 
 **Note:** The script uses `CREATE DATABASE` and `CREATE TABLE` without `IF NOT EXISTS`. If the database and tables already exist, rerunning the full script may produce errors. Use a fresh database or execute the setup carefully.
 
