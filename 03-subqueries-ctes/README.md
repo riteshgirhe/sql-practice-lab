@@ -108,7 +108,7 @@ ORDER BY salary DESC;
 
 1. Install MySQL Server and MySQL Workbench.
 2. Set up the `employee_management` database using the SQL script from your Employee Management System project.
-3. Open `03-subqueries-ctes-employee_salary_analysis.sql` in MySQL Workbench.
+3. Open `employee_salary_analysis.sql` in MySQL Workbench.
 4. Execute the script against the existing database.
 5. Run the queries individually and examine the results.
 
