@@ -1,4 +1,4 @@
-USE EMP;
+USE practise;
 SHOW TABLES;
 
 --  Display all columns of all employees.
